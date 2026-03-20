@@ -1,0 +1,222 @@
+Run started:2026-03-19 02:29:46.637937+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /home/ubuntu/aimanager/aimanager/api/routes/ollama.py:23:12
+22	                running = True
+23	            except Exception:
+24	                pass
+25	        return {"installed": installed, "running": running, "host": manager.host}
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: /home/ubuntu/aimanager/aimanager/core/config.py:9:20
+8	    API_PORT: int = 8000
+9	    API_HOST: str = "0.0.0.0"
+10	    
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: /home/ubuntu/aimanager/aimanager/main.py:23:20
+22	        port: int = 8000, 
+23	        host: str = "0.0.0.0", 
+24	        public: bool = False, 
+25	        auto_install_ollama: bool = True, 
+26	        initial_models: List[str] = []
+27	    ):
+28	        """
+29	        Start the FastAPI server with the specified configuration.
+
+--------------------------------------------------
+>> Issue: [B104:hardcoded_bind_all_interfaces] Possible binding to all interfaces.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-605 (https://cwe.mitre.org/data/definitions/605.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b104_hardcoded_bind_all_interfaces.html
+   Location: /home/ubuntu/aimanager/aimanager/main.py:92:16
+91	    port: int = 8000, 
+92	    host: str = "0.0.0.0", 
+93	    public: bool = False, 
+94	    auto_install_ollama: bool = True, 
+95	    initial_models: List[str] = []
+96	):
+97	    """Convenience function to start the server."""
+
+--------------------------------------------------
+>> Issue: [B615:huggingface_unsafe_download] Unsafe Hugging Face Hub download without revision pinning in snapshot_download()
+   Severity: Medium   Confidence: High
+   CWE: CWE-494 (https://cwe.mitre.org/data/definitions/494.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b615_huggingface_unsafe_download.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/huggingface.py:26:12
+25	            logger.info(f"Downloading model {model_id} from Hugging Face Hub...")
+26	            snapshot_download(repo_id=model_id, cache_dir=self.cache_dir)
+27	            logger.info(f"Model {model_id} downloaded successfully.")
+
+--------------------------------------------------
+>> Issue: [B615:huggingface_unsafe_download] Unsafe Hugging Face Hub download without revision pinning in from_pretrained()
+   Severity: Medium   Confidence: High
+   CWE: CWE-494 (https://cwe.mitre.org/data/definitions/494.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b615_huggingface_unsafe_download.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/huggingface.py:91:47
+90	            # This is a generic load; in a real app, you'd specify the model type
+91	            self.loaded_tokenizers[model_id] = AutoTokenizer.from_pretrained(model_id, cache_dir=self.cache_dir)
+92	            self.loaded_models[model_id] = AutoModel.from_pretrained(model_id, cache_dir=self.cache_dir)
+
+--------------------------------------------------
+>> Issue: [B615:huggingface_unsafe_download] Unsafe Hugging Face Hub download without revision pinning in from_pretrained()
+   Severity: Medium   Confidence: High
+   CWE: CWE-494 (https://cwe.mitre.org/data/definitions/494.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b615_huggingface_unsafe_download.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/huggingface.py:92:43
+91	            self.loaded_tokenizers[model_id] = AutoTokenizer.from_pretrained(model_id, cache_dir=self.cache_dir)
+92	            self.loaded_models[model_id] = AutoModel.from_pretrained(model_id, cache_dir=self.cache_dir)
+93	            logger.info(f"Model {model_id} loaded successfully.")
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:2:0
+1	import os
+2	import subprocess
+3	import shutil
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:26:12
+25	            # Check if the 'ollama' command is available
+26	            subprocess.run(["ollama", "--version"], capture_output=True, check=True)
+27	            return True
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:26:12
+25	            # Check if the 'ollama' command is available
+26	            subprocess.run(["ollama", "--version"], capture_output=True, check=True)
+27	            return True
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:38:16
+37	                # Run the official installation script
+38	                subprocess.run("curl -fsSL https://ollama.com/install.sh | sh", shell=True, check=True)
+39	                return True
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:38:16
+37	                # Run the official installation script
+38	                subprocess.run("curl -fsSL https://ollama.com/install.sh | sh", shell=True, check=True)
+39	                return True
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:65:12
+64	                return True
+65	            except Exception:
+66	                pass
+67	            
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:70:12
+69	            # Start Ollama in the background
+70	            subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+71	            # Wait for it to start
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:70:12
+69	            # Start Ollama in the background
+70	            subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+71	            # Wait for it to start
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:90:16
+89	            if system == "linux" or system == "darwin":
+90	                subprocess.run(["pkill", "ollama"], check=True)
+91	                logger.info("Ollama service stopped.")
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:90:16
+89	            if system == "linux" or system == "darwin":
+90	                subprocess.run(["pkill", "ollama"], check=True)
+91	                logger.info("Ollama service stopped.")
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:94:16
+93	            elif system == "windows":
+94	                subprocess.run(["taskkill", "/F", "/IM", "ollama.exe"], check=True)
+95	                logger.info("Ollama service stopped.")
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: /home/ubuntu/aimanager/aimanager/managers/ollama.py:94:16
+93	            elif system == "windows":
+94	                subprocess.run(["taskkill", "/F", "/IM", "ollama.exe"], check=True)
+95	                logger.info("Ollama service stopped.")
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 812
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 13
+		Medium: 6
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 3
+		High: 16
+Files skipped (0):

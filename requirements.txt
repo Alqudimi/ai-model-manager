@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+huggingface_hub
+transformers
+ollama
+pyngrok
+pydantic
+pydantic-settings
+asyncio
+requests
+python-dotenv
