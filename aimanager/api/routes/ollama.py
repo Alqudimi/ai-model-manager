@@ -47,6 +47,8 @@ async def start_ollama():
         if not success:
             raise HTTPException(status_code=500, detail="Failed to start Ollama service.")
         return {"message": "Ollama service started successfully."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error starting Ollama service: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -60,6 +62,8 @@ async def stop_ollama():
         if not success:
             raise HTTPException(status_code=500, detail="Failed to stop Ollama service.")
         return {"message": "Ollama service stopped successfully."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error stopping Ollama service: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -95,6 +99,8 @@ async def remove_ollama_model(model_name: str):
         if not success:
             raise HTTPException(status_code=404, detail=f"Model {model_name} not found or could not be removed.")
         return {"message": f"Model {model_name} removed successfully from Ollama."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error removing model {model_name}: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))

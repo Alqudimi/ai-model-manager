@@ -21,3 +21,13 @@ class ModelInfoResponse(BaseModel):
 class ModelListResponse(BaseModel):
     models: List[Dict[str, Any]]
     source: str
+
+class ModelRunRequest(BaseModel):
+    model_id: str
+    prompt: str
+    source: str = "huggingface"
+
+class ModelRunResponse(BaseModel):
+    model_id: str
+    response: str
+    source: str
