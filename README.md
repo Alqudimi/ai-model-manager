@@ -63,6 +63,7 @@ if __name__ == "__main__":
 *   `DELETE /models/{model_id}`: حذف نموذج من التخزين المحلي.
 *   `POST /models/load`: تحميل نموذج في الذاكرة.
 *   `POST /models/unload`: إلغاء تحميل نموذج من الذاكرة.
+*   `POST /models/run`: تشغيل مطالبة (prompt) مقابل نموذج Hugging Face محمل.
 
 ### إدارة Ollama
 *   `GET /ollama/status`: التحقق من تثبيت Ollama وحالة الخدمة.
