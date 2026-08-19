@@ -23,6 +23,8 @@ async def get_ollama_status():
             except Exception:
                 pass
         return {"installed": installed, "running": running, "host": manager.host}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error getting Ollama status: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -47,6 +49,8 @@ async def start_ollama():
         if not success:
             raise HTTPException(status_code=500, detail="Failed to start Ollama service.")
         return {"message": "Ollama service started successfully."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error starting Ollama service: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -60,6 +64,8 @@ async def stop_ollama():
         if not success:
             raise HTTPException(status_code=500, detail="Failed to stop Ollama service.")
         return {"message": "Ollama service stopped successfully."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error stopping Ollama service: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -71,6 +77,8 @@ async def list_ollama_models():
         manager = ManagerFactory.get_manager("ollama")
         models = await manager.list_downloaded_models()
         return {"models": models}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error listing Ollama models: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -95,6 +103,8 @@ async def remove_ollama_model(model_name: str):
         if not success:
             raise HTTPException(status_code=404, detail=f"Model {model_name} not found or could not be removed.")
         return {"message": f"Model {model_name} removed successfully from Ollama."}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error removing model {model_name}: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -106,6 +116,8 @@ async def run_ollama_model(request: OllamaRunRequest):
         manager = ManagerFactory.get_manager("ollama")
         response = await manager.run_model(request.model_name, request.prompt)
         return {"model_name": request.model_name, "response": response}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error running model {request.model_name}: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
