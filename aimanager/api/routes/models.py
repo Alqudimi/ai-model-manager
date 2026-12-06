@@ -3,7 +3,7 @@ from typing import List, Dict, Any, Optional
 from aimanager.managers.factory import ManagerFactory
 from aimanager.api.schemas.models import (
     ModelDownloadRequest, ModelLoadRequest, ModelUnloadRequest,
-    ModelInfoResponse, ModelListResponse
+    ModelInfoResponse, ModelListResponse, ModelRunRequest, ModelRunResponse
 )
 from aimanager.core.logger import logger
 
@@ -60,6 +60,17 @@ async def delete_model(model_id: str, source: str = "huggingface"):
         raise
     except Exception as e:
         logger.error(f"Error deleting model {model_id}: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.post("/run", response_model=ModelRunResponse)
+async def run_model(request: ModelRunRequest):
+    """Run a prompt against a loaded model."""
+    try:
+        manager = ManagerFactory.get_manager(request.source)
+        response = await manager.run_model(request.model_id, request.prompt)
+        return {"model_id": request.model_id, "response": response, "source": request.source}
+    except Exception as e:
+        logger.error(f"Error running model {request.model_id}: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @router.post("/load")

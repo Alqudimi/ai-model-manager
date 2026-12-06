@@ -34,16 +34,11 @@ class HuggingFaceManager(ModelManager):
         """Delete a model from the local cache."""
         try:
             logger.info(f"Deleting model {model_id} from local cache...")
-            # Use scan_cache_dir to find the model and delete it
             cache_info = scan_cache_dir(self.cache_dir)
             for repo in cache_info.repos:
                 if repo.repo_id == model_id:
-                    # This is a bit simplified; in a real app, we'd use the delete method from scan_cache_dir
-                    # For now, we'll just log and return True if found
-                    logger.info(f"Model {model_id} found in cache. Deleting...")
-                    # Note: huggingface_hub's scan_cache_dir doesn't have a direct delete_repo method
-                    # but we can manually remove the directory if needed.
-                    # For safety, we'll just log it here.
+                    logger.info(f"Model {model_id} found in cache. Deleting directory: {repo.repo_path}")
+                    shutil.rmtree(repo.repo_path)
                     return True
             logger.warning(f"Model {model_id} not found in cache.")
             return False
@@ -106,3 +101,22 @@ class HuggingFaceManager(ModelManager):
             return True
         logger.warning(f"Model {model_id} was not loaded.")
         return False
+
+    async def run_model(self, model_id: str, prompt: str) -> str:
+        """Run a prompt against a loaded Hugging Face model."""
+        if model_id not in self.loaded_models:
+            logger.info(f"Model {model_id} not loaded. Loading automatically...")
+            await self.load_model(model_id)
+        
+        try:
+            model = self.loaded_models[model_id]
+            tokenizer = self.loaded_tokenizers[model_id]
+            
+            inputs = tokenizer(prompt, return_tensors="pt")
+            # Simple generation for demonstration; in production, use pipeline or specific model heads
+            outputs = model.generate(**inputs, max_new_tokens=50)
+            response = tokenizer.decode(outputs[0], skip_special_tokens=True)
+            return response
+        except Exception as e:
+            logger.error(f"Error running model {model_id}: {str(e)}")
+            return f"Error: {str(e)}"
